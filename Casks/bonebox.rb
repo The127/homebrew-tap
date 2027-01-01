@@ -1,7 +1,7 @@
 # The release workflow of The127/bonebox writes this file. Don't edit it here.
 cask "bonebox" do
-  version "0.2.0"
-  sha256 "e30e460483ae8b327bdfb0def54aff251fa3d84a2ea99766342336f1162059c3"
+  version "0.3.0"
+  sha256 "7570a3cd627b8a5387fd4819923bd3d6e8ace772c0ce38a332a830f2fe01081d"
 
   url "https://github.com/The127/bonebox/releases/download/v#{version}/Bonebox.zip"
   name "Bonebox"
