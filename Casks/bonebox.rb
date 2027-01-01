@@ -1,7 +1,7 @@
 # The release workflow of The127/bonebox writes this file. Don't edit it here.
 cask "bonebox" do
-  version "0.1.0"
-  sha256 "47375cd96db8916eedf1f5d9ca799b175c853732972c5cfd8446b325fabb12c4"
+  version "0.2.0"
+  sha256 "e30e460483ae8b327bdfb0def54aff251fa3d84a2ea99766342336f1162059c3"
 
   url "https://github.com/The127/bonebox/releases/download/v#{version}/Bonebox.zip"
   name "Bonebox"
@@ -13,13 +13,13 @@ cask "bonebox" do
   end
 
   depends_on arch: :arm64
-  depends_on macos: ">= :tahoe"
+  depends_on macos: :tahoe
 
   app "Bonebox.app"
 
   # macOS blocks a downloaded app that isn't signed with a paid developer account.
-  postflight do
-    system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{appdir}/Bonebox.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/Bonebox.app"]
   end
 
   # The songs in ~/Music/Bonebox always stay.
